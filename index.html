@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SHOP THANH ĐÂY</title>
+</head>
+<body>
+    <h1>Chào mừng đến với SHOP THANH ĐÂY</h1>
+    <div id="danh-sach-acc">Đang tải danh sách acc...</div>
+
+    <script>
+        // Thay link này bằng URL bạn lấy từ Google Apps Script
+        const URL = "https://script.google.com/macros/s/..../exec";
+
+        fetch(URL)
+            .then(res => res.json())
+            .then(data => {
+                let html = "<ul>";
+                data.forEach(row => {
+                    html += `<li>${row[1]} - Giá: ${row[2]} VNĐ</li>`;
+                });
+                html += "</ul>";
+                document.getElementById("danh-sach-acc").innerHTML = html;
+            });
+    </script>
+</body>
+</html>
